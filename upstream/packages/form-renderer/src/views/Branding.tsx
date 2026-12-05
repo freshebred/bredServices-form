@@ -79,7 +79,7 @@ export const WelcomeBranding: FC = () => {
       <div className="heyform-footer-wrapper">
         <div className="heyform-footer-left">
           <LanguageSwitcher />
-          <a href="https://form.services.hgphnm.com/static/source.tar.gz" target="_blank" rel="noopener noreferrer" className="text-xs underline">Source code</a>
+          <a href="https://github.com/freshebred/bredServices-form" target="_blank" rel="noopener noreferrer" className="text-xs underline">Source code</a>
         </div>
         <div className="heyform-footer-right">
           <Branding compact={isLanguageSwitcherShown(state.settings)} />

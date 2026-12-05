@@ -1,3 +1,4 @@
+import { checkCreation } from '../config/site-policy'
 import { BadRequestException, ConflictException, Injectable } from '@nestjs/common'
 import { InjectModel } from '@nestjs/mongoose'
 import { Model } from 'mongoose'
@@ -73,6 +74,7 @@ export class TeamService {
   }
 
   public async create(team: TeamModel | any): Promise<string> {
+    await checkCreation(this.teamModel.db, 'allowWorkspaces')
     const result = await this.teamModel.create(team)
     return result.id
   }

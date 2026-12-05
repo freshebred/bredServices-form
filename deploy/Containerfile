@@ -7,3 +7,4 @@ COPY server/ /app/packages/server/dist/
 COPY web/static/ /app/packages/server/static/
 COPY web/index.html /app/packages/server/view/index.html
 COPY source.tar.gz /app/packages/server/static/source.tar.gz
+COPY site-admin.html /app/packages/server/view/site-admin.html

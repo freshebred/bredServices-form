@@ -24,7 +24,7 @@ cd ..
 bash deploy/package.sh /tmp/bredforms-release.tgz
 ```
 
-Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:3 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
+Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:4 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
 
 ## Configure Bredkey
 
@@ -37,3 +37,9 @@ Start with `deploy/production.env.example`. Set your site's URL, issuer, public 
 Sign in with a fresh Bredkey account, verify the email address, approve access, create a workspace and publish a form. Open the share link in a second private browser session and submit an answer. Check the response in the owner's workspace.
 
 For the isolated integration test, start disposable MongoDB and Valkey instances on localhost ports 49359 and 49360. After building, run `BREDKEY_SOURCE=/path/to/installed/bredkey node checks/bredkey-publish.mjs` from the repository root. This runs a local Bredkey server, captures test mail locally and exercises first login, workspace creation, publication and anonymous opening.
+
+## Site administration
+
+Open [Site administration](https://form-admin.services.hgphnm.com/admin) to browse users, workspaces and forms, suspend or restore a form, and pause or resume creation of workspaces and forms. Regular owners retain their own publishing settings. Existing submissions survive suspension.
+
+The console uses a separate Bredkey public client and hostname. Register the exact callback `https://form-admin.services.hgphnm.com/admin/callback` and configure its client ID as `BREDFORMS_ADMIN_CLIENT_ID`. Set `BREDFORMS_ADMIN_SUB` to the intended owner's immutable subject from the verified Bredkey issuer. Keep both in the private production environment. Install the isolated nginx site in `deploy/nginx-admin.conf`. The console checks the signed identity and keeps one-hour admin sessions in Redis using host-only cookies. Clearing the subject and restarting the service disables access.

@@ -12,11 +12,12 @@ cp -r upstream/packages/server/dist "$dest/server"
 cp -r upstream/packages/webapp/dist "$dest/web"
 mkdir "$dest/bredkey"
 cp bredkey/package*.json "$dest/bredkey/"
+cp upstream/packages/server/view/site-admin.html "$dest/"
 cp deploy/Containerfile "$dest/"
 # Keep private environment files, dependencies and runtime data out of the source offer.
 if [[ -d upstream/.git ]]; then
   (cd upstream && git ls-files -z) > "$dest/source-files"
-  printf '%s\0' packages/webapp/public/static/bredservices.png packages/webapp/public/static/bredforms.png >> "$dest/source-files"
+  printf '%s\0' packages/server/src/bredkey.d.ts packages/server/view/site-admin.html packages/server/src/controller/site-admin.controller.ts packages/server/src/config/site-policy.ts packages/webapp/public/static/site-admin.css packages/server/test/site-admin.test.ts packages/webapp/public/static/bredservices.png packages/webapp/public/static/bredforms.png >> "$dest/source-files"
 elif git ls-files --error-unmatch upstream/LICENSE >/dev/null 2>&1; then
   (cd upstream && git ls-files -z) > "$dest/source-files"
 else
@@ -26,4 +27,4 @@ tar -cf "$dest/source.tar" --transform='s,^,upstream/,' -C upstream --null -T "$
 tar -rf "$dest/source.tar" deploy checks .gitignore readme.md LICENSE NOTICE.md licenses bredkey/package.json bredkey/package-lock.json
 tar -rf "$dest/source.tar" -C "$dest" source-files
 gzip "$dest/source.tar"
-tar -czf "${1:?Supply an output archive path}" -C "$dest" Containerfile shared resources server web bredkey source.tar.gz
+tar -czf "${1:?Supply an output archive path}" -C "$dest" Containerfile site-admin.html shared resources server web bredkey source.tar.gz

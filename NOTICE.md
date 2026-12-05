@@ -9,3 +9,5 @@ BredForms is a modified distribution of [HeyForm](https://github.com/heyform/hey
 The distribution is licensed under the GNU AGPL version 3. Third-party components retain their own license notices. The [Bredkey SDK](licenses/bredkey-oidc-node.txt) and [jose](licenses/jose.txt) carry the MIT license. Bundled typefaces carry their respective licenses in the [font directories](upstream/packages/webapp/src/assets/fonts). Names and logos identify their respective brands. This distribution grants no trademark rights.
 
 The running service offers its corresponding source at [Download source](https://form.services.hgphnm.com/static/source.tar.gz). The public development repository is [freshebred/bredServices-form](https://github.com/freshebred/bredServices-form).
+
+**5 December 2026.** Added owner-only site administration, reversible form moderation, site-wide creation settings, a larger BredServices brand-kit wordmark and direct GitHub source links.

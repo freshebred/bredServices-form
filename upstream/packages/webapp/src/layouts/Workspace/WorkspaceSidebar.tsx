@@ -150,7 +150,7 @@ const WorkspaceSidebarComponent = () => {
             </a>
           ))}
 
-          <a className="hf-sidebar-link" href="/static/source.tar.gz">BredForms source code</a>
+          <a className="hf-sidebar-link" href="https://github.com/freshebred/bredServices-form">BredForms source code</a>
           {/* Changelog */}
           <ChangelogButton />
         </nav>

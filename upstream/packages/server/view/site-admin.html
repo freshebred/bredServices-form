@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Site administration · BredForms</title>
+<link rel="stylesheet" href="/static/site-admin.css"><link rel="icon" href="/static/bredforms.png">
+</head>
+<body>
+<header><div class="bar"><img src="/static/bredservices.png" alt="BredServices"><span>Site administration</span>
+{{#unless login}}<form method="post" action="/admin/action"><button class="quiet" name="action" value="logout">Sign out</button></form>{{/unless}}</div></header>
+<main>
+{{#if login}}
+<section class="signin"><h1>Site administration</h1><p>Sign in with the Bredkey account assigned to this site.</p><a class="button" href="/admin/login">Sign in with Bredkey</a></section>
+{{else}}
+<nav aria-label="Administration">{{#each navigation}}<a href="/admin?tab={{id}}" {{#if current}}aria-current="page"{{/if}}>{{label}}</a>{{/each}}</nav>
+<h1>{{title}}{{#unless settings}} <small>{{count}}</small>{{/unless}}</h1>
+{{#if settings}}
+<p>These controls apply to every workspace. Existing workspaces and forms stay available.</p>
+{{#each policies}}<section class="policy"><div><h2>{{label}}</h2><p>Creation is {{#if allowed}}allowed{{else}}paused{{/if}}.</p></div>
+<form method="post" action="/admin/action"><input type="hidden" name="action" value="{{key}}">
+<button name="value" value="{{#if allowed}}false{{else}}true{{/if}}">{{#if allowed}}Pause{{else}}Allow{{/if}} creation</button></form></section>{{/each}}
+{{else}}
+{{#if forms}}<p>Taking a form offline blocks public access and submissions. Restoring it returns control to its owner’s publishing settings.</p>{{/if}}
+<div class="scroll"><table><thead><tr><th>Name</th><th>{{detailLabel}}</th>{{#if forms}}<th>Status</th><th>Access</th>{{/if}}</tr></thead>
+<tbody>{{#each rows}}<tr><td><strong>{{name}}</strong><code>{{id}}</code></td><td>{{detail}}</td>{{#if forms}}<td>{{status}}</td><td>
+<form method="post" action="/admin/action"><input type="hidden" name="action" value="suspend"><input type="hidden" name="id" value="{{id}}"><input type="hidden" name="page" value="{{../page}}"><button name="value" value="{{#if suspended}}false{{else}}true{{/if}}" aria-label="{{#if suspended}}Restore{{else}}Take offline{{/if}} {{name}}">{{#if suspended}}Restore{{else}}Take offline{{/if}}</button></form></td>{{/if}}</tr>
+{{else}}<tr><td colspan="4">No records on this page.</td></tr>{{/each}}</tbody></table></div>
+<div class="pages">{{#if previous}}<a href="/admin?tab={{tab}}&amp;page={{previous}}">Previous</a>{{/if}}Page {{page}}{{#if next}}<a href="/admin?tab={{tab}}&amp;page={{next}}">Next</a>{{/if}}</div>
+{{/if}}{{/if}}
+</main><footer><a href="https://github.com/freshebred/bredServices-form">BredForms source code</a></footer></body></html>

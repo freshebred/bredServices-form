@@ -14,3 +14,4 @@ export {
   IntegrationOAuthCallbackController,
   IntegrationOAuthController
 } from './integration-oauth.controller'
+export { SiteAdminController } from './site-admin.controller'

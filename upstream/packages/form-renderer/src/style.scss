@@ -1573,6 +1573,11 @@ button.button-icon-only {
 
   img {
     @apply block h-10 w-auto sm:h-8;
+    &[src$="/static/bredservices.png"] {
+      height: clamp(46px, 7vw, 64px);
+      max-width: 55vw;
+      object-fit: contain;
+    }
   }
 }
 

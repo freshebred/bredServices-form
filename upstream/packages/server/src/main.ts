@@ -34,6 +34,7 @@ async function bootstrap() {
 
   // REST controllers require JSON parsing before Nest resolves @Body().
   app.use('/api/v1', bodyParser.json({ limit: '1mb' }))
+  app.use('/admin/action', bodyParser.urlencoded({ extended: false, limit: '2kb', parameterLimit: 6 }))
   app.use('/mcp', bodyParser.json({ limit: '1mb' }))
 
   // Verify all params

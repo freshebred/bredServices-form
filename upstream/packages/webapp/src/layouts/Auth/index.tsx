@@ -27,7 +27,7 @@ export const AuthLayout: FC<LayoutProps> = ({ options, children }) => {
       </div>
 
       <div className="flex flex-1 flex-col justify-center p-4 lg:p-12">{children}</div>
-      <footer className="p-4 text-center text-sm"><a className="underline" href="/static/source.tar.gz">BredForms source code</a></footer>
+      <footer className="p-4 text-center text-sm"><a className="underline" href="https://github.com/freshebred/bredServices-form">BredForms source code</a></footer>
     </div>
   )
 }

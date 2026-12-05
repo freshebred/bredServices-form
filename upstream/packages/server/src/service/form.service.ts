@@ -1,3 +1,4 @@
+import { checkCreation } from '../config/site-policy'
 import { CaptchaKindEnum, FormField, FormStatusEnum } from '@heyform-inc/shared-types-enums'
 import { InjectQueue } from '@nestjs/bull'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
@@ -203,6 +204,7 @@ export class FormService {
   }
 
   public async create(form: FormModel | any): Promise<string> {
+    await checkCreation(this.formModel.db, 'allowForms')
     const result = await this.formModel.create(form)
     return result.id
   }
@@ -330,6 +332,11 @@ export class FormService {
 
   public async findPublicForm(formId: string): Promise<Record<string, any> | undefined> {
     const form = await this.findById(formId)
+
+    if (form?.suspended) {
+      return {id:form.id, teamId:form.teamId, projectId:form.projectId, memberId:form.memberId,
+        name:'Form offline', kind:form.kind, interactiveMode:form.interactiveMode, status:form.status, suspended:true, fields:[], hiddenFields:[], settings:{active:false}}
+    }
 
     if (!form || !form.settings.active) {
       return {
