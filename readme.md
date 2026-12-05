@@ -24,7 +24,7 @@ cd ..
 bash deploy/package.sh /tmp/bredforms-release.tgz
 ```
 
-Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:6 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
+Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:7 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
 
 ## Configure Bredkey
 

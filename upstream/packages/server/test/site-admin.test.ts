@@ -61,7 +61,10 @@ async function run() {
     method: 'GET'
   }
   const res: any = {
-    set: () => res,
+    set: values => {
+      assert.equal(values['Referrer-Policy'], 'same-origin')
+      return res
+    },
     redirect: () => res,
     render: () => res,
     cookie: (k, v) => {
