@@ -1,0 +1,9 @@
+[Container]
+ContainerName=bredforms-mongo
+Pod=bredforms.pod
+Image=docker.io/library/mongo:8.0
+Volume=bredforms-mongo:/data/db
+Exec=mongod --bind_ip 127.0.0.1 --wiredTigerCacheSizeGB 0.4
+[Service]
+Restart=always
+MemoryMax=1200M

@@ -1,0 +1,9 @@
+FROM docker.io/heyform/community-edition@sha256:976bdac4d29b952720b3a10a38db91e8c580d977386c169afe130dc87b6f7f77
+COPY bredkey/ /opt/bredforms-sdk/
+RUN npm ci --prefix /opt/bredforms-sdk --omit=dev --ignore-scripts && ln -s /opt/bredforms-sdk/node_modules/@bredkey /app/packages/server/node_modules/@bredkey
+COPY shared/ /app/packages/
+COPY resources/ /app/packages/server/resources/
+COPY server/ /app/packages/server/dist/
+COPY web/static/ /app/packages/server/static/
+COPY web/index.html /app/packages/server/view/index.html
+COPY source.tar.gz /app/packages/server/static/source.tar.gz

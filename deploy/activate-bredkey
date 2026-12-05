@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/bredforms"
+client_id=${1:-}
+if [[ ! $client_id =~ ^bk_[A-Za-z0-9_-]+$ ]]; then
+  echo "Usage: bash ~/bredforms/deploy/activate-bredkey bk_YOUR_PUBLIC_CLIENT_ID" >&2
+  exit 2
+fi
+# Ask the live issuer to accept this client and exact HTTPS callback before changing Forms.
+podman exec -i bredforms-app node - "$client_id" <<'JS'
+const { BredkeyClient } = require('@bredkey/oidc-node');
+(async () => {
+  const issuer = 'https://auth.services.hgphnm.com';
+  const client = new BredkeyClient({
+    issuer, clientId: process.argv[2],
+    redirectUri: 'https://form.services.hgphnm.com/connect/oidc/callback'
+  });
+  const { url } = await client.createAuthorizationRequest();
+  const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  const location = new URL(response.headers.get('location') || '/', issuer);
+  if (![302, 303].includes(response.status) || location.origin !== issuer ||
+      !location.pathname.startsWith('/api/interaction/')) {
+    throw new Error('Bredkey did not accept the client ID and callback. Check the app registration.');
+  }
+})().catch(error => { console.error(error.message); process.exitCode = 1; });
+JS
+umask 077
+grep -q '^OIDC_CLIENT_ID=' production.env
+sed -i "s/^OIDC_CLIENT_ID=.*/OIDC_CLIENT_ID=$client_id/" production.env
+systemctl --user restart bredforms-app
+for attempt in {1..30}; do
+  if curl -fsS --max-time 4 https://form.services.hgphnm.com/api/config 2>/dev/null |
+    python3 -c 'import json,sys; sys.exit(json.load(sys.stdin)["disableLoginWithOidc"] is not False)' 2>/dev/null; then
+    echo 'Bredkey sign-in is enabled. Open https://form.services.hgphnm.com/login.'
+    exit 0
+  fi
+  sleep 2
+done
+echo 'Check journalctl --user -u bredforms-app -n 50' >&2
+exit 1

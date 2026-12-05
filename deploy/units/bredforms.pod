@@ -1,0 +1,4 @@
+[Pod]
+PodName=bredforms
+Network=slirp4netns
+PublishPort=127.0.0.1:49257:9157

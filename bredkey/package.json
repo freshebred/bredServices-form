@@ -1,0 +1,7 @@
+{
+  "name": "bredforms-login",
+  "private": true,
+  "dependencies": {
+    "@bredkey/oidc-node": "0.1.2"
+  }
+}

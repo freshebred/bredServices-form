@@ -1,0 +1,9 @@
+[Container]
+ContainerName=bredforms-cache
+Pod=bredforms.pod
+Image=docker.io/valkey/valkey:8-alpine
+Volume=bredforms-cache:/data
+Exec=valkey-server --bind 127.0.0.1 --appendonly yes
+[Service]
+Restart=always
+MemoryMax=384M
