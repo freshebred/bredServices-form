@@ -24,7 +24,7 @@ cd ..
 bash deploy/package.sh /tmp/bredforms-release.tgz
 ```
 
-Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:5 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
+Extract that archive into an empty directory, then run `podman build --network slirp4netns -t localhost/bredforms:6 -f Containerfile .` there. The container uses the HeyForm image pinned by digest in the Containerfile. At runtime it requires MongoDB and a Redis-compatible cache. The Quadlet units and nginx site in `deploy/` show the production layout.
 
 ## Configure Bredkey
 
@@ -43,3 +43,5 @@ For the isolated integration test, start disposable MongoDB and Valkey instances
 Open [Site administration](https://form-admin.services.hgphnm.com/admin) to browse users, workspaces and forms, suspend or restore a form, and pause or resume creation of workspaces and forms. Regular owners retain their own publishing settings. Existing submissions survive suspension.
 
 The console uses a separate Bredkey public client and hostname. Register the exact callback `https://form-admin.services.hgphnm.com/admin/callback` and configure its client ID as `BREDFORMS_ADMIN_CLIENT_ID`. Set `BREDFORMS_ADMIN_SUB` to the intended owner's immutable subject from the verified Bredkey issuer. Keep both in the private production environment. Install the isolated nginx site in `deploy/nginx-admin.conf`. The console checks the signed identity and keeps one-hour admin sessions in Redis using host-only cookies. Clearing the subject and restarting the service disables access.
+
+The hosted owner console is configured. Sign in with your existing Bredkey account. Both creation settings default to allowed. Use the Forms tab to take a form offline or restore it. The workspace brand kit and the public form using it display the BredServices PNG wordmark.

@@ -130,7 +130,6 @@ export class SiteAdminController {
       const settings = await sitePolicy(this.db).findOne({ _id: 'site' })
       return res.render('site-admin', {
         navigation,
-        settings: true,
         title: 'Global settings',
         policies: [
           {
