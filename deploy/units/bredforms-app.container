@@ -4,7 +4,7 @@ After=bredforms-mongo.service bredforms-cache.service
 [Container]
 ContainerName=bredforms-app
 Pod=bredforms.pod
-Image=localhost/bredforms:4
+Image=localhost/bredforms:5
 EnvironmentFile=%h/bredforms/production.env
 Volume=bredforms-uploads:/app/packages/server/static/upload
 [Service]

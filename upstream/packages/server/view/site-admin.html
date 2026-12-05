@@ -13,8 +13,8 @@
 <section class="signin"><h1>Site administration</h1><p>Sign in with the Bredkey account assigned to this site.</p><a class="button" href="/admin/login">Sign in with Bredkey</a></section>
 {{else}}
 <nav aria-label="Administration">{{#each navigation}}<a href="/admin?tab={{id}}" {{#if current}}aria-current="page"{{/if}}>{{label}}</a>{{/each}}</nav>
-<h1>{{title}}{{#unless settings}} <small>{{count}}</small>{{/unless}}</h1>
-{{#if settings}}
+<h1>{{title}}{{#unless policies}} <small>{{count}}</small>{{/unless}}</h1>
+{{#if policies}}
 <p>These controls apply to every workspace. Existing workspaces and forms stay available.</p>
 {{#each policies}}<section class="policy"><div><h2>{{label}}</h2><p>Creation is {{#if allowed}}allowed{{else}}paused{{/if}}.</p></div>
 <form method="post" action="/admin/action"><input type="hidden" name="action" value="{{key}}">
