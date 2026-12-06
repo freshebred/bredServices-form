@@ -11,3 +11,5 @@ The distribution is licensed under the GNU AGPL version 3. Third-party component
 The running service offers its corresponding source at [Download source](https://form.services.hgphnm.com/static/source.tar.gz). The public development repository is [freshebred/bredServices-form](https://github.com/freshebred/bredServices-form).
 
 **5 December 2026.** Added owner-only site administration, reversible form moderation, site-wide creation settings, a larger BredServices brand-kit wordmark and direct GitHub source links.
+
+**6 December 2026.** BredForms serves the unmodified `@heyform-inc/embed` 0.0.8 browser bundle by Heyooo, Inc. under the GNU AGPL version 3. The [published npm package and its exact source](licenses/heyform-embed-0.0.8.tgz), [build configuration and lockfile](upstream/packages/embed), and [bundled dependency notices](licenses/heyform-embed-dependencies.txt) are included in the corresponding source download.

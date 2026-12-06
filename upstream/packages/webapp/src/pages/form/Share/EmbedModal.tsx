@@ -365,9 +365,10 @@ const EmbedComponent = () => {
 \tdata-heyform-custom-url="${sharingURLPrefix}/form/${formId}"
 \t${attributes.join('\n\t')}
 >
-  ${embedType === 'modal' ? `<button class="heyform__trigger-button" type="button" onclick="HeyForm.openModal('${formId}Modal')">${embedConfig.triggerText}</button>` : ''}
+  ${embedType === 'modal' ? `<button class="heyform__trigger-button" type="button" onclick="HeyForm.openModal('${formId}')">${embedConfig.triggerText}</button>` : ''}
 </div>
-<script src="https://www.unpkg.com/@heyform-inc/embed@latest/dist/index.umd.js"></script>
+<!-- Embed library source and licenses: ${sharingURLPrefix}/static/source.tar.gz -->
+<script src="${sharingURLPrefix}/static/embed/0.0.8/index.umd.js"></script>
 `
   }, [embedConfig, embedType, formId, sharingURLPrefix])
 

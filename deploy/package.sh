@@ -28,6 +28,8 @@ if [[ -d upstream/.git ]]; then
     packages/webapp/public/static/bredforms.png \
     packages/webapp/public/static/bredservices-gold.png \
     packages/webapp/public/static/bredforms-share-card.png \
+    packages/webapp/public/static/embed/0.0.8/index.umd.js \
+    packages/webapp/public/static/embed/0.0.8/index.umd.js.map \
     packages/server/resources/share-card/Inter_18pt-Regular.ttf \
     packages/server/resources/share-card/OFL.txt \
     packages/server/test/form-share-card.test.ts >> "$dest/source-files"
