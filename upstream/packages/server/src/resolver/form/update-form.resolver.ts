@@ -99,17 +99,14 @@ export class UpdateFormResolver {
       }
     }
 
-    if (input.metaTitle || input.metaDescription || input.metaOGImageUrl) {
-      updates = {
-        ...updates,
-        ...pickValidValues(input as any, [
-          ['metaTitle', 'settings.metaTitle'],
-          ['metaDescription', 'settings.metaDescription'],
-          ['metaOGImageUrl', 'settings.metaOGImageUrl']
-        ])
-      }
-    } else if (helper.isNull(input.metaOGImageUrl)) {
-      updates['settings.metaOGImageUrl'] = null
+    if (typeof input.metaTitle === 'string') {
+      updates['settings.metaTitle'] = input.metaTitle
+    }
+    if (typeof input.metaDescription === 'string') {
+      updates['settings.metaDescription'] = input.metaDescription
+    }
+    if (input.metaOGImageUrl || helper.isNull(input.metaOGImageUrl)) {
+      updates['settings.metaOGImageUrl'] = input.metaOGImageUrl
     }
 
     const result = await this.formService.update(input.formId, updates)

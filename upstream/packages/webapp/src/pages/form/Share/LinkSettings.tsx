@@ -7,7 +7,6 @@ import { FormService } from '@/services'
 import { useParam } from '@/utils'
 import { helper } from '@heyform-inc/utils'
 
-import OgIcon from '@/assets/og.svg?react'
 import { Button, Image, ImagePicker, ImagePickerRef, Input, Tooltip } from '@/components'
 import { useFormStore } from '@/store'
 
@@ -19,14 +18,10 @@ export default function LinkSettings() {
   const imagePickerRef = useRef<ImagePickerRef | null>(null)
 
   const { title, description } = useMemo(() => {
-    if (form) {
-      return {
-        title: form.settings?.metaTitle ?? form.name,
-        description: form.settings?.metaDescription ?? ''
-      }
+    return {
+      title: form?.settings?.metaTitle ?? form?.name ?? '',
+      description: form?.settings?.metaDescription ?? ''
     }
-
-    return {}
   }, [form])
 
   const { run } = useRequest(
@@ -144,27 +139,20 @@ export default function LinkSettings() {
                   </div>
                 </div>
               ) : (
-                <div className="relative aspect-[1200/630] select-none rounded-lg bg-white">
-                  <OgIcon className="h-full w-full rounded-lg" />
-
-                  <div className="absolute inset-0 text-black">
-                    <div className="mx-[28px] flex h-[130px] flex-col justify-center gap-2">
-                      <div
-                        className="text-[22px] font-bold leading-[26px]"
-                        style={{
-                          lineClamp: 2
-                        }}
-                      >
-                        {title}
-                      </div>
-                      <div
-                        className="text-sm leading-5 opacity-85"
-                        style={{
-                          lineClamp: 2
-                        }}
-                      >
-                        {description}
-                      </div>
+                <div className="relative aspect-[1200/630] overflow-hidden rounded-lg bg-[#fff5ce] [container-type:inline-size]">
+                  <img src="/static/bredforms-share-card.png" alt="" className="h-full w-full" />
+                  <div className="absolute inset-x-[8%] top-[29%] text-[#392719]">
+                    <div
+                      dir="auto"
+                      className="line-clamp-2 break-words text-[5.5cqw] font-bold leading-[1.12]"
+                    >
+                      {title.trim() || form?.name || 'BredForms'}
+                    </div>
+                    <div
+                      dir="auto"
+                      className="mt-[2cqw] line-clamp-2 break-words text-[3.1cqw] leading-[1.25]"
+                    >
+                      {description}
                     </div>
                   </div>
                 </div>

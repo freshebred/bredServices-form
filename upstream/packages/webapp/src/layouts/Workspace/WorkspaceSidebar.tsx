@@ -60,7 +60,18 @@ const WorkspaceSidebarComponent = () => {
   return (
     <div className="max-lg:bg-foreground flex h-full flex-col max-lg:rounded-lg">
       <div className="border-accent-light border-b p-4">
-        <a href="/" className="mb-3 flex items-center gap-2 rounded bg-[#fffdf8] px-2 py-1 text-[#102743]"><img src="/static/bredservices.png" alt="BredServices" className="h-6 w-auto" /></a>
+        <a href="/" className="mb-3 flex w-fit items-center rounded px-2 py-1">
+          <img
+            src="/static/bredservices.png"
+            alt="BredServices"
+            className="h-6 w-auto dark:hidden"
+          />
+          <img
+            src="/static/bredservices-gold.png"
+            alt="BredServices"
+            className="hidden h-6 w-auto dark:block"
+          />
+        </a>
         <WorkspaceSwitcher />
       </div>
 
@@ -150,7 +161,9 @@ const WorkspaceSidebarComponent = () => {
             </a>
           ))}
 
-          <a className="hf-sidebar-link" href="https://github.com/freshebred/bredServices-form">BredForms source code</a>
+          <a className="hf-sidebar-link" href="https://github.com/freshebred/bredServices-form">
+            BredForms source code
+          </a>
           {/* Changelog */}
           <ChangelogButton />
         </nav>

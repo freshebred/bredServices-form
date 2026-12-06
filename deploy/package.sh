@@ -17,7 +17,20 @@ cp deploy/Containerfile "$dest/"
 # Keep private environment files, dependencies and runtime data out of the source offer.
 if [[ -d upstream/.git ]]; then
   (cd upstream && git ls-files -z) > "$dest/source-files"
-  printf '%s\0' packages/server/src/bredkey.d.ts packages/server/view/site-admin.html packages/server/src/controller/site-admin.controller.ts packages/server/src/config/site-policy.ts packages/webapp/public/static/site-admin.css packages/server/test/site-admin.test.ts packages/webapp/public/static/bredservices.png packages/webapp/public/static/bredforms.png >> "$dest/source-files"
+  printf '%s\0' \
+    packages/server/src/bredkey.d.ts \
+    packages/server/view/site-admin.html \
+    packages/server/src/controller/site-admin.controller.ts \
+    packages/server/src/config/site-policy.ts \
+    packages/server/test/site-admin.test.ts \
+    packages/webapp/public/static/site-admin.css \
+    packages/webapp/public/static/bredservices.png \
+    packages/webapp/public/static/bredforms.png \
+    packages/webapp/public/static/bredservices-gold.png \
+    packages/webapp/public/static/bredforms-share-card.png \
+    packages/server/resources/share-card/Inter_18pt-Regular.ttf \
+    packages/server/resources/share-card/OFL.txt \
+    packages/server/test/form-share-card.test.ts >> "$dest/source-files"
 elif git ls-files --error-unmatch upstream/LICENSE >/dev/null 2>&1; then
   (cd upstream && git ls-files -z) > "$dest/source-files"
 else

@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <title>BredForms</title>
+  {{#if share}}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{share.title}}" />
+  {{#if share.description}}
+  <meta property="og:description" content="{{share.description}}" />
+  {{/if}}
+  <meta property="og:url" content="{{share.url}}" />
+  <meta property="og:image" content="{{share.image}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {{/if}}
   <link href="https://cdnjs.cloudflare.com" rel="dns-prefetch" />
   <link href="https://js.stripe.com" rel="dns-prefetch" />
   {{#if heyform.enableGoogleFonts}}
